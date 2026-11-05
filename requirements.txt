@@ -1,0 +1,8 @@
+arize-phoenix-otel
+# Optional local Phoenix server:
+# arize-phoenix
+
+# Optional: install only the instrumentors your agent uses.
+# openinference-instrumentation-openai
+# openinference-instrumentation-langchain
+# openinference-instrumentation-llama-index
