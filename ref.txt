@@ -1,36 +1,72 @@
-I approve Phase 2: Discovery and Normalization.
+Phase 2 is reviewed. I approve proceeding with Phase 3: DMZR Rendering and Golden Regression.
 
-Please proceed with the following conditions:
+Before implementation, carefully inspect the Phase 2 outputs, ANALYSIS.md, ROADMAP.md, existing mapping rules, OneConnector golden profile and existing Jinja2 templates.
 
-1. Keep the migration engine local for now. Do not commit or push it to GitLab.
-2. Install pytest inside the project’s virtual environment and create unit tests.
-3. Fix the GitLab PAT security issue first. Do not expose credentials in Git configuration, logs or source files. I will rotate the exposed token and use secure credential storage.
-4. Implement universal Kubernetes resource discovery and dependency analysis.
-5. Implement the resource adapter framework and normalized JSON model.
-6. Test using the available OneConnector golden reference.
-7. Preserve source-to-target traceability and report unsupported resources.
-8. Do not modify either application repository.
-9. Do not generate or push target migration files yet.
-10. Do not trigger GitLab pipelines or deployments.
+Implement the following:
 
-Important acceptance criteria:
+1. Connect the normalized JSON model to the DMZR rendering engine.
+2. Implement common.yaml, env.yaml, transverse.yaml and Terraform tfvars renderers.
+3. Apply approved R1-R7 migration rules.
+4. Implement OneConnector profile value mapping, including COS bucket, Vault paths, CFT instance/part, renewed PGP key and other verified profile values.
+5. Preserve literal Helm/Go template expressions such as {{ .Env.BACKEND_APP_IMAGE_TAG }} exactly. Do not evaluate or replace them.
+6. Ensure environment-specific values are correctly separated.
+7. Ensure secrets are represented only through approved references, never actual secret values.
+8. Preserve source-to-target traceability.
+9. Add validation for missing, unsupported and unresolved mappings.
+10. Ensure deterministic rendering across repeated executions.
 
-* All discovered source resources must be accounted for.
-* No silent resource loss.
-* Normalized JSON must pass schema validation.
-* Repeated execution with identical inputs must produce identical normalized output.
-* Unsupported resources must be reported.
-* Unit tests must pass.
+GOLDEN REGRESSION – MANDATORY:
 
-After Phase 2, provide:
+Use the completed OneConnector migration as the reference.
 
-* Resource inventory.
-* Dependency graph.
-* Normalized JSON.
-* Test results.
-* Unsupported resource report.
-* Remaining implementation gaps.
+Regenerate the target files locally and compare them byte-for-byte with the approved original target files.
 
-Stop and wait for my approval before Phase 3.
+Check:
 
-Remember that OneConnector is only the golden reference. The engine must remain generic for all applications.
+* File content.
+* YAML structure.
+* Whitespace and newlines.
+* Environment values.
+* Template expressions.
+* Terraform variables.
+* Secret references.
+* CFT configuration.
+* PGP-related configuration.
+
+Do not normalize away differences just to make the test pass.
+
+If exact reproduction fails, identify every difference and its root cause. Do not claim success until the differences are resolved or explicitly approved.
+
+TESTING:
+
+* Add unit tests for every renderer.
+* Add golden regression tests.
+* Add negative tests for missing profile values.
+* Add tests for unsupported resources.
+* Add tests for secret redaction.
+* Restore the skipped golden individual case when its missing logs export becomes available. Do not silently count skipped tests as passed.
+
+RESTRICTIONS:
+
+* Keep all work local.
+* Do not modify source repositories.
+* Do not push generated target files.
+* Do not commit.
+* Do not trigger GitLab pipelines.
+* Do not deploy.
+* Do not expose secrets.
+* Do not invent DMZR conventions.
+
+DELIVERABLES:
+
+1. Generated OneConnector target files in a local temporary output directory.
+2. Golden regression comparison report.
+3. Renderer test results.
+4. Mapping coverage report.
+5. Unresolved values report.
+6. Updated technical documentation.
+7. List of remaining gaps before Phase 4.
+
+After implementation, stop and wait for my approval.
+
+The ultimate acceptance criterion is that the engine can reproduce the completed OneConnector migration byte-for-byte using the generic architecture, without hardcoding OneConnector into the engine.
