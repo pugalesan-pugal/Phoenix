@@ -6,3 +6,508 @@ arize-phoenix-otel
 # openinference-instrumentation-openai
 # openinference-instrumentation-langchain
 # openinference-instrumentation-llama-index
+Build: Universal Kubernetes-to-DMZR Migration Agent & Skill
+
+1. Project Objective
+
+Build an enterprise-grade, reusable Kubernetes-to-DMZR-as-Code migration solution using OpenCode.
+
+The solution must consist of:
+
+1. A primary OpenCode Migration Agent.
+2. A reusable OpenCode Migration Skill.
+3. A deterministic Python Migration Engine.
+4. A modular Kubernetes Resource Adapter Framework.
+5. A DMZR Target Renderer.
+6. An automated Verification and Reporting Engine.
+
+The objective is to migrate different applications from Kubernetes repositories into separate DMZR-as-Code repositories.
+
+IMPORTANT: OneConnector is only a golden reference for understanding DMZR conventions. The solution must support all applications, not just OneConnector.
+
+2. Architecture
+
+Implement the following architecture:
+
+User Request
+↓
+OpenCode Migration Agent
+↓
+DMZR Migration Skill
+↓
+Python Migration Engine
+↓
+Resource Discovery
+↓
+Dependency Graph
+↓
+Resource Adapter Registry
+↓
+Normalized JSON Model
+↓
+Migration Rule Engine
+↓
+DMZR Renderer
+↓
+Target GitLab Repository
+↓
+Self-Verification
+↓
+Migration Report
+
+The Agent coordinates the workflow.
+
+The Skill defines the reusable migration knowledge, instructions and procedures.
+
+Python handles deterministic processing, parsing, transformation, validation and Git operations.
+
+AI handles reasoning, ambiguity detection, exception analysis and migration recommendations.
+
+Do not use AI to generate every configuration field directly.
+
+3. OpenCode Migration Agent
+
+Create:
+
+.opencode/agents/dmzr-migration.md
+
+The primary agent must:
+
+* Understand migration requests.
+* Identify source and target repositories.
+* Load the DMZR migration skill.
+* Coordinate all migration stages.
+* Execute Python engine commands.
+* Review discovery and normalization results.
+* Identify missing information.
+* Handle unsupported resources.
+* Request human clarification when required.
+* Coordinate target generation.
+* Review validation and pipeline results.
+* Generate migration reports.
+
+The agent must never silently ignore unsupported resources.
+
+Require explicit approval before committing, pushing, triggering pipelines or performing external actions.
+
+Do not deploy automatically.
+
+4. OpenCode Migration Skill
+
+Create:
+
+.opencode/skills/dmzr-migration/SKILL.md
+
+The skill must contain the complete reusable migration workflow.
+
+Create supporting references:
+
+* references/resource-adapters.md
+* references/normalized-schema.md
+* references/dmzr-mapping-rules.md
+* references/verification-rules.md
+* references/approval-policy.md
+
+The skill must instruct the agent to:
+
+1. Discover all source resources.
+2. Classify resources by Kubernetes kind.
+3. Resolve dependencies.
+4. Select appropriate adapters.
+5. Generate normalized JSON.
+6. Apply approved DMZR mapping rules.
+7. Generate target files.
+8. Validate generated configurations.
+9. Verify committed output.
+10. Run the approved GitLab pipeline.
+11. Produce the migration report.
+
+5. Python Migration Engine
+
+Create a modular Python application.
+
+Suggested structure:
+
+src/
+discovery/
+scanner.py
+parser.py
+classifier.py
+inventory.py
+
+graph/
+builder.py
+resolver.py
+
+adapters/
+base.py
+registry.py
+pod_spec.py
+cronjob.py
+job.py
+deployment.py
+statefulset.py
+service.py
+configmap.py
+secret.py
+storage.py
+network.py
+hpa.py
+
+models/
+application.py
+workload.py
+schema.json
+
+rules/
+engine.py
+mappings.yaml
+
+normalizer/
+normalizer.py
+
+renderers/
+common.py
+env.py
+transverse.py
+tfvars.py
+
+validators/
+source.py
+normalized.py
+target.py
+
+gitlab/
+repository.py
+branch.py
+commit.py
+pipeline.py
+
+verification/
+byte_verify.py
+pgp_verify.py
+log_scanner.py
+
+reporting/
+migration_report.py
+
+Use appropriate Python libraries including PyYAML, Pydantic and Jinja2.
+
+6. Universal Resource Discovery
+
+Implement resource-based discovery.
+
+Support:
+
+* Kubernetes YAML.
+* JSON manifests.
+* Multiple YAML documents.
+* Helm-rendered manifests.
+* Kustomize-rendered manifests.
+
+Discover:
+
+* CronJobs
+* Jobs
+* Deployments
+* StatefulSets
+* Services
+* ConfigMaps
+* Secret references
+* PVCs and PVs
+* Ingress
+* NetworkPolicies
+* HPA
+* ServiceAccounts
+* RBAC
+* PodDisruptionBudgets
+* Custom resources
+
+Generate a complete resource inventory.
+
+Preserve source file, API version, kind, namespace and resource name.
+
+Do not silently discard unsupported fields or resources.
+
+7. Dependency Graph
+
+Build relationships between resources.
+
+Examples:
+
+* Deployment → ConfigMap
+* Deployment → Secret
+* Deployment → PVC
+* Service → Deployment
+* Ingress → Service
+* HPA → Deployment
+* Job → CronJob
+
+Use selectors, references, owner references and Kubernetes specifications.
+
+Generate a dependency graph with evidence for each relationship.
+
+Flag unresolved dependencies.
+
+8. Adapter Framework
+
+Implement a common adapter interface:
+
+* supports()
+* normalize()
+* validate()
+* dependencies()
+* migration_decisions()
+
+Adapters must be reusable across applications.
+
+Use shared PodSpec and container extraction logic.
+
+An application may contain multiple Kubernetes resource types and must be processed using multiple adapters.
+
+Never create application-specific adapters.
+
+9. Normalized JSON Model
+
+Build a versioned, application-independent model.
+
+It must include:
+
+* Application metadata.
+* Workloads.
+* Containers.
+* Images.
+* Environment variables.
+* ConfigMap references.
+* Secret references.
+* Volumes and mounts.
+* Schedules.
+* Resource requests and limits.
+* Services.
+* Networking.
+* Storage.
+* Autoscaling.
+* Security.
+* Dependencies.
+* Migration decisions.
+* Unresolved items.
+* Source traceability.
+
+Use Pydantic and JSON Schema.
+
+Validate the normalized model before rendering.
+
+10. OneConnector Golden Reference
+
+Inspect the original Kubernetes repository and successfully migrated DMZR-as-Code repository.
+
+Understand:
+
+* Repository folder structure.
+* common.yaml
+* env.yaml
+* transverse.yaml
+* Terraform variables.
+* Environment variables.
+* Secret references.
+* CFT details.
+* Container images.
+* CronJob schedules.
+* Resource configuration.
+* GitLab pipeline.
+* Byte verification.
+* PGP fingerprint checks.
+* Log scanning.
+* Migration reporting.
+
+Separate generic DMZR conventions from OneConnector-specific values.
+
+Never hardcode OneConnector-specific configuration.
+
+Use the golden reference only to derive verified migration rules and target templates.
+
+11. DMZR Renderer
+
+Implement deterministic Jinja2-based renderers.
+
+Generate the required target files using approved DMZR templates.
+
+The renderer must:
+
+* Accept normalized JSON.
+* Apply approved migration rules.
+* Generate common.yaml.
+* Generate env.yaml.
+* Generate transverse.yaml.
+* Generate Terraform variables where applicable.
+* Preserve the target repository structure.
+* Validate required fields.
+* Fail when mandatory information is missing.
+
+Do not invent target configuration conventions.
+
+12. GitLab Integration
+
+Support two independent repositories:
+
+Source Kubernetes repository: read-only.
+
+Target DMZR-as-Code repository: migration branch.
+
+Implement:
+
+* Repository inspection.
+* Source commit identification.
+* Target branch creation.
+* Generated file updates.
+* Migration diff.
+* Commit generation.
+* Optional merge request creation.
+* Pipeline triggering.
+
+Use secure GitLab authentication.
+
+Never expose credentials or secret values.
+
+Require explicit user approval before pushing commits or triggering pipelines.
+
+13. Self-Verification
+
+Implement:
+
+1. Source resource coverage verification.
+2. Normalized schema validation.
+3. Target configuration validation.
+4. Byte-for-byte verification.
+5. Approved PGP fingerprint verification.
+6. Environment consistency checks.
+7. Deployed CronJob verification where authorised.
+8. GitLab pipeline verification.
+9. Pipeline log scanning.
+
+Re-download committed target files before byte verification.
+
+Use trusted fingerprint references.
+
+Never invent PGP values or verification commands.
+
+A successful pipeline must not be treated as proof of functional application deployment.
+
+14. Human Approval
+
+Identify and prepare review items for:
+
+* CFT/IDF confirmation.
+* Sentinel verification.
+* Network ticket submission.
+* Incident closure.
+* Application-specific approvals.
+
+Generate ticket drafts and checklists where appropriate.
+
+Never automatically close incidents or claim approvals are complete.
+
+15. Migration Reporting
+
+Generate a report for every application.
+
+Include:
+
+* Source and target repository.
+* Source commit.
+* Resource inventory.
+* Adapters selected.
+* Dependency graph summary.
+* Normalized model status.
+* Generated target files.
+* Verification results.
+* Pipeline status.
+* Log findings.
+* Unresolved issues.
+* Human approval requirements.
+
+Final statuses:
+
+READY – All mandatory technical checks passed and mandatory approvals completed.
+
+REVIEW – Human intervention required.
+
+BLOCKED – Missing information or mandatory requirements.
+
+FAILED – Technical verification failed.
+
+16. Universal Reusability
+
+The engine must support multiple applications with different resource combinations.
+
+Use:
+
+* One Migration Agent.
+* One Migration Skill.
+* One Python Migration Engine.
+* Multiple Resource Adapters.
+* One Normalized Model.
+* One DMZR Renderer Framework.
+* One Verification Framework.
+
+Use OneConnector as the golden reference.
+
+Test the solution with at least two additional applications having different Kubernetes workload structures.
+
+New resource types must be addable without rewriting the entire engine.
+
+17. Testing Strategy
+
+Implement:
+
+* Unit tests for every adapter.
+* Normalized model tests.
+* Dependency graph tests.
+* Renderer tests.
+* Golden reference regression tests.
+* Source-to-target comparison tests.
+* GitLab integration tests using mocks.
+* Pipeline result parsing tests.
+* Multi-application integration tests.
+
+Test missing references, duplicate resources, conflicting overlays, unsupported resources and incomplete configurations.
+
+18. Initial Execution Instructions
+
+FIRST, inspect the existing workspace.
+
+Determine which repositories and files are accessible.
+
+Do not assume that OneConnector or any other application repository is available.
+
+Then:
+
+1. Create the proposed project architecture.
+2. Create the OpenCode Migration Agent.
+3. Create the OpenCode Migration Skill.
+4. Define the Python engine interfaces.
+5. Analyse available golden reference files.
+6. Propose the normalized JSON schema.
+7. Present the implementation roadmap.
+
+If repository access or company-specific DMZR conventions are missing, ask for them.
+
+Initial restrictions
+
+* Do not modify source application repositories.
+* Do not commit or push files.
+* Do not trigger pipelines.
+* Do not deploy.
+* Do not access production.
+* Do not expose secrets.
+* Do not invent missing DMZR conventions.
+
+Create only the initial project scaffolding and instruction files if the workspace is available and safe to modify.
+
+Present the analysis and wait for my approval before implementing the complete migration engine.
+
+Final Goal
+
+Deliver a universal, intelligent and auditable Kubernetes-to-DMZR migration solution that can migrate different applications using the same reusable Agent, Skill and Python Engine.
+
+The system must be extensible, deterministic, secure, traceable and suitable for enterprise migration workflows.
