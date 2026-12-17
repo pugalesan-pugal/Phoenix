@@ -1,72 +1,95 @@
-Phase 2 is reviewed. I approve proceeding with Phase 3: DMZR Rendering and Golden Regression.
+Phase 3 is reviewed. I approve proceeding with Phase 4: Multi-Application Readiness.
 
-Before implementation, carefully inspect the Phase 2 outputs, ANALYSIS.md, ROADMAP.md, existing mapping rules, OneConnector golden profile and existing Jinja2 templates.
+The OneConnector golden regression has achieved zero differences for the four available target files. Preserve this as a permanent regression test.
 
-Implement the following:
+Our next objective is to make the migration engine reusable across multiple applications with different Kubernetes workload structures.
 
-1. Connect the normalized JSON model to the DMZR rendering engine.
-2. Implement common.yaml, env.yaml, transverse.yaml and Terraform tfvars renderers.
-3. Apply approved R1-R7 migration rules.
-4. Implement OneConnector profile value mapping, including COS bucket, Vault paths, CFT instance/part, renewed PGP key and other verified profile values.
-5. Preserve literal Helm/Go template expressions such as {{ .Env.BACKEND_APP_IMAGE_TAG }} exactly. Do not evaluate or replace them.
-6. Ensure environment-specific values are correctly separated.
-7. Ensure secrets are represented only through approved references, never actual secret values.
-8. Preserve source-to-target traceability.
-9. Add validation for missing, unsupported and unresolved mappings.
-10. Ensure deterministic rendering across repeated executions.
+Implement the following workstreams:
 
-GOLDEN REGRESSION – MANDATORY:
+1. Multi-Application Orchestration
 
-Use the completed OneConnector migration as the reference.
+* Support processing multiple application directories in a single execution.
+* Each application must have an independent source inventory, dependency graph, normalized model and migration report.
+* Prevent cross-application configuration contamination.
+* Support independent success, failure and blocked statuses.
+* Add batch execution and per-application error handling.
+* Do not hardcode application names.
 
-Regenerate the target files locally and compare them byte-for-byte with the approved original target files.
+2. Complete R6 Asset Mapping
 
-Check:
+* Inspect the existing R6 rules and approved DMZR examples.
+* Implement asset-entry transformation.
+* Preserve all required fields and relationships.
+* Validate missing and conflicting asset information.
+* Add unit tests and regression fixtures.
+* Do not invent asset values or platform conventions.
 
-* File content.
-* YAML structure.
-* Whitespace and newlines.
-* Environment values.
-* Template expressions.
-* Terraform variables.
-* Secret references.
-* CFT configuration.
-* PGP-related configuration.
+3. Model-to-Bundle Bridge
 
-Do not normalize away differences just to make the test pass.
+* Replace the current one-shot bridge with a reusable interface.
+* Support multiple application models.
+* Validate input and output schemas.
+* Preserve source-to-target traceability.
+* Make execution deterministic.
+* Add error handling and automated tests.
 
-If exact reproduction fails, identify every difference and its root cause. Do not claim success until the differences are resolved or explicitly approved.
+4. Complete Golden Reference Coverage
 
-TESTING:
+* Identify the missing individual application export.
+* Identify the approved production transverse tfvars reference.
+* Do not fabricate either reference.
+* Add golden regression tests when the approved files become available.
+* Keep missing reference cases explicitly marked as pending.
 
-* Add unit tests for every renderer.
-* Add golden regression tests.
-* Add negative tests for missing profile values.
-* Add tests for unsupported resources.
-* Add tests for secret redaction.
-* Restore the skipped golden individual case when its missing logs export becomes available. Do not silently count skipped tests as passed.
+5. Multi-Application Testing
 
-RESTRICTIONS:
+Create test fixtures representing at least three different application shapes:
 
-* Keep all work local.
+Application A:
+CronJobs with ConfigMaps and secret references.
+
+Application B:
+Deployments, Services, Ingress and HPA.
+
+Application C:
+StatefulSets, PVCs, ConfigMaps and storage dependencies.
+
+Verify that all three can be discovered and normalized independently using the same engine.
+
+6. Acceptance Criteria
+
+* Existing OneConnector regression remains zero-diff.
+* All available mandatory tests pass.
+* No unsupported resource is silently discarded.
+* Multiple applications can be processed in one execution.
+* No cross-application data leakage.
+* R6 transformations are tested.
+* Model-to-bundle bridge is reusable.
+* Each application receives an independent report.
+* Missing golden references remain visible as unresolved requirements.
+
+Restrictions
+
+* Keep implementation local.
 * Do not modify source repositories.
-* Do not push generated target files.
-* Do not commit.
+* Do not commit or push.
 * Do not trigger GitLab pipelines.
 * Do not deploy.
-* Do not expose secrets.
-* Do not invent DMZR conventions.
+* Do not access production.
+* Do not expose credentials or secrets.
+* Do not invent missing DMZR conventions.
 
-DELIVERABLES:
+Do not implement automatic GitLab commits or pipeline execution in this phase. Those belong to the next phase.
 
-1. Generated OneConnector target files in a local temporary output directory.
-2. Golden regression comparison report.
-3. Renderer test results.
-4. Mapping coverage report.
-5. Unresolved values report.
-6. Updated technical documentation.
-7. List of remaining gaps before Phase 4.
+At completion, provide:
 
-After implementation, stop and wait for my approval.
+1. Multi-application architecture.
+2. Updated project structure.
+3. R6 implementation results.
+4. Model-to-bundle bridge results.
+5. Test results by application.
+6. Golden regression results.
+7. Remaining gaps.
+8. Recommended Phase 5 implementation plan.
 
-The ultimate acceptance criterion is that the engine can reproduce the completed OneConnector migration byte-for-byte using the generic architecture, without hardcoding OneConnector into the engine.
+Stop and wait for my approval before Phase 5.
