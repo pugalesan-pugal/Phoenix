@@ -1,0 +1,36 @@
+I approve Phase 2: Discovery and Normalization.
+
+Please proceed with the following conditions:
+
+1. Keep the migration engine local for now. Do not commit or push it to GitLab.
+2. Install pytest inside the project’s virtual environment and create unit tests.
+3. Fix the GitLab PAT security issue first. Do not expose credentials in Git configuration, logs or source files. I will rotate the exposed token and use secure credential storage.
+4. Implement universal Kubernetes resource discovery and dependency analysis.
+5. Implement the resource adapter framework and normalized JSON model.
+6. Test using the available OneConnector golden reference.
+7. Preserve source-to-target traceability and report unsupported resources.
+8. Do not modify either application repository.
+9. Do not generate or push target migration files yet.
+10. Do not trigger GitLab pipelines or deployments.
+
+Important acceptance criteria:
+
+* All discovered source resources must be accounted for.
+* No silent resource loss.
+* Normalized JSON must pass schema validation.
+* Repeated execution with identical inputs must produce identical normalized output.
+* Unsupported resources must be reported.
+* Unit tests must pass.
+
+After Phase 2, provide:
+
+* Resource inventory.
+* Dependency graph.
+* Normalized JSON.
+* Test results.
+* Unsupported resource report.
+* Remaining implementation gaps.
+
+Stop and wait for my approval before Phase 3.
+
+Remember that OneConnector is only the golden reference. The engine must remain generic for all applications.
