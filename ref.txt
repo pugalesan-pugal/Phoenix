@@ -1,59 +1,41 @@
-I have reviewed the Phase 4 report. I approve Phase 4 completion and authorize Phase 5: GitLab Integration and Verification.
+Phase 5 implementation is reviewed. I acknowledge the 155 passed tests and one explicit pending skip.
 
-Before implementation, preserve all existing tests and the OneConnector golden regression.
+Before performing any live GitLab integration, prepare Phase 6: Controlled End-to-End Validation.
 
-Implement Phase 5 in the following order:
+First, inspect PHASE5_REPORT.md and the complete implementation.
 
-1. GitLab repository integration using secure authentication.
-2. Source and target repository identification.
-3. Migration branch creation.
-4. Generated file upload through GitLab API.
-5. Pre-commit diff review.
-6. Byte-for-byte verification of uploaded files.
-7. One clean commit per application.
-8. Approved pipeline triggering.
-9. Pipeline status and log collection.
-10. Verification and migration report generation.
+Tasks:
 
-SECURITY:
+1. Verify that all Phase 1–5 regression tests remain green.
+2. Review GitLab authentication and ensure credentials are never persisted or logged.
+3. Verify that source repositories remain read-only.
+4. Verify target branch isolation and per-application commit logic.
+5. Review byte verification and PGP fingerprint verification.
+6. Review pipeline status classification and hidden-failure scanning.
+7. Validate that READY cannot be reported without authorised functional deployment evidence.
+8. Prepare a controlled integration test plan using one new non-production application.
+9. Create a checklist of the GitLab repository, branch, base URL and secure credential prerequisites.
+10. Identify the approved PGP reference required for live verification.
+11. Keep AP11171 production tfvars explicitly pending until its approved reference is provided.
 
-* Never store PATs in source files or Git remote URLs.
-* Use approved credential storage.
-* Never log credentials or secret values.
-* Do not expose secret material in generated reports.
+IMPORTANT RESTRICTIONS:
 
-SAFETY:
+* Do not make live GitLab API calls yet.
+* Do not push any files.
+* Do not create commits.
+* Do not trigger pipelines.
+* Do not deploy.
+* Do not request or print PAT values in chat.
+* Do not use OneConnector as the live test application.
+* Do not bypass PGP or functional verification.
 
-* Begin with dry-run mode.
-* Use a designated test branch and test target repository.
-* Require explicit approval before creating commits.
-* Require separate approval before triggering pipelines.
-* Never deploy automatically.
-* Never modify source repositories.
-* Never push to production branches.
-* Never close incidents or submit tickets automatically.
+Prepare:
 
-VERIFICATION:
+* PHASE6_TEST_PLAN.md
+* LIVE_INTEGRATION_CHECKLIST.md
+* SECURITY_REVIEW.md
+* Updated ROADMAP.md
 
-* Re-download committed files.
-* Compare expected and actual SHA-256 hashes.
-* Verify approved PGP fingerprints.
-* Check environment consistency.
-* Inspect pipeline logs for hidden failures.
-* Verify expected resources where authorised.
-* Distinguish pipeline success from functional application success.
+Clearly distinguish mocked tests from actual integration tests.
 
-MULTI-APPLICATION:
-
-* Maintain independent branches, commits and reports.
-* One application’s failure must not corrupt another application’s migration.
-* Support batch processing with per-application status.
-
-FINAL REPORT:
-Provide repository, branch, commit, file hashes, pipeline status, verification results, unresolved items and human approval requirements.
-
-Do not invent missing GitLab API details or company-specific verification commands.
-
-First implement and test GitLab operations using mocks and dry-run mode. Do not connect to a real target repository or execute a real pipeline until I explicitly approve the integration test.
-
-Stop after implementation and report the results for review.
+Stop and wait for my approval before any live GitLab operation.
