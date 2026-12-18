@@ -1,41 +1,39 @@
-Phase 5 implementation is reviewed. I acknowledge the 155 passed tests and one explicit pending skip.
+Phase 6 preparation reviewed.
 
-Before performing any live GitLab integration, prepare Phase 6: Controlled End-to-End Validation.
+Before any live GitLab integration, I want to resolve PG-1, the PGP fingerprint extractor issue.
 
-First, inspect PHASE5_REPORT.md and the complete implementation.
+Implement a dedicated PGP verification fix.
 
-Tasks:
+Requirements:
 
-1. Verify that all Phase 1–5 regression tests remain green.
-2. Review GitLab authentication and ensure credentials are never persisted or logged.
-3. Verify that source repositories remain read-only.
-4. Verify target branch isolation and per-application commit logic.
-5. Review byte verification and PGP fingerprint verification.
-6. Review pipeline status classification and hidden-failure scanning.
-7. Validate that READY cannot be reported without authorised functional deployment evidence.
-8. Prepare a controlled integration test plan using one new non-production application.
-9. Create a checklist of the GitLab repository, branch, base URL and secure credential prerequisites.
-10. Identify the approved PGP reference required for live verification.
-11. Keep AP11171 production tfvars explicitly pending until its approved reference is provided.
+1. Inspect verification/pgp_verify.py and the existing PGP test fixtures.
+2. Implement an RFC 4880-compatible public-key packet parser.
+3. Correct one-octet and two-octet packet length handling.
+4. Correct public-key packet body extraction.
+5. Support the real approved public-key formats identified in Phase 6.
+6. Validate the extracted fingerprints against independently trusted reference fingerprints.
+7. Add regression tests using all four available local real public keys.
+8. Add malformed packet, truncated packet, invalid length and unsupported algorithm tests.
+9. Never fall back to synthetic parsing for production verification.
+10. Preserve fail-closed behaviour: missing, malformed, untrusted or mismatched fingerprints must block verification.
+11. Do not modify trusted fingerprint references to make tests pass.
+12. Do not log or expose private key material.
 
-IMPORTANT RESTRICTIONS:
+Acceptance criteria:
 
-* Do not make live GitLab API calls yet.
-* Do not push any files.
-* Do not create commits.
-* Do not trigger pipelines.
-* Do not deploy.
-* Do not request or print PAT values in chat.
-* Do not use OneConnector as the live test application.
-* Do not bypass PGP or functional verification.
+* All four real public-key fixtures parse correctly.
+* Extracted fingerprints match independently approved reference values.
+* Synthetic tests remain green.
+* Negative security tests prove fail-closed behaviour.
+* Existing OneConnector golden regression remains zero-diff.
+* All previous tests remain green.
 
-Prepare:
+Keep everything local.
 
-* PHASE6_TEST_PLAN.md
-* LIVE_INTEGRATION_CHECKLIST.md
-* SECURITY_REVIEW.md
-* Updated ROADMAP.md
+Do not make GitLab API calls, commits, pushes, pipeline triggers or deployments.
 
-Clearly distinguish mocked tests from actual integration tests.
+Update SECURITY_REVIEW.md, PHASE6_TEST_PLAN.md and ROADMAP.md.
 
-Stop and wait for my approval before any live GitLab operation.
+Report the exact test results and remaining security gaps.
+
+Stop and wait for my approval before any live integration test.
