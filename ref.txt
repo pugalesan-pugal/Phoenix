@@ -1,39 +1,41 @@
-Phase 6 preparation reviewed.
+The Phase 6 preparation report is reviewed.
 
-Before any live GitLab integration, I want to resolve PG-1, the PGP fingerprint extractor issue.
+I noticed PG-1 is still unresolved. The current PGP extractor supports only synthetic header formats, and all four real production key fixtures fail closed.
 
-Implement a dedicated PGP verification fix.
+I am NOT authorizing live GitLab integration yet.
+
+First, resolve PG-1.
 
 Requirements:
 
-1. Inspect verification/pgp_verify.py and the existing PGP test fixtures.
-2. Implement an RFC 4880-compatible public-key packet parser.
-3. Correct one-octet and two-octet packet length handling.
-4. Correct public-key packet body extraction.
-5. Support the real approved public-key formats identified in Phase 6.
-6. Validate the extracted fingerprints against independently trusted reference fingerprints.
-7. Add regression tests using all four available local real public keys.
-8. Add malformed packet, truncated packet, invalid length and unsupported algorithm tests.
-9. Never fall back to synthetic parsing for production verification.
-10. Preserve fail-closed behaviour: missing, malformed, untrusted or mismatched fingerprints must block verification.
-11. Do not modify trusted fingerprint references to make tests pass.
-12. Do not log or expose private key material.
+1. Inspect verification/pgp_verify.py and tools/probe_pgp_real_formats.py.
+2. Implement a standards-compliant OpenPGP public-key packet parser using the applicable RFC 4880 and successor specifications.
+3. Correct packet-length parsing, including supported one-octet and two-octet encodings.
+4. Handle public-key packet extraction correctly.
+5. Test against all four approved local real-key fixtures.
+6. Compare extracted fingerprints against independently trusted 40-hex reference fingerprints.
+7. Add malformed, truncated, unsupported and tampered-key tests.
+8. Preserve fail-closed verification.
+9. Never change trusted fingerprints to match parser output.
+10. Keep the self-test key separate from production verification.
+11. Preserve all previous tests and OneConnector zero-diff regression.
 
 Acceptance criteria:
 
-* All four real public-key fixtures parse correctly.
-* Extracted fingerprints match independently approved reference values.
-* Synthetic tests remain green.
-* Negative security tests prove fail-closed behaviour.
-* Existing OneConnector golden regression remains zero-diff.
-* All previous tests remain green.
+* All four real-key fixtures parse correctly.
+* Fingerprints match independently trusted references.
+* Invalid and untrusted keys are rejected.
+* No false READY status.
+* All regression tests pass.
 
 Keep everything local.
 
-Do not make GitLab API calls, commits, pushes, pipeline triggers or deployments.
+Do not make live GitLab calls.
+Do not commit or push.
+Do not trigger pipelines.
+Do not deploy.
+Do not access production.
 
-Update SECURITY_REVIEW.md, PHASE6_TEST_PLAN.md and ROADMAP.md.
+Update SECURITY_REVIEW.md and PHASE6_TEST_PLAN.md.
 
-Report the exact test results and remaining security gaps.
-
-Stop and wait for my approval before any live integration test.
+Stop and wait for my review after completing the fix.
