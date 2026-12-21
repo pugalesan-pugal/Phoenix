@@ -1,41 +1,37 @@
-The Phase 6 preparation report is reviewed.
+PG-1 is reviewed and accepted based on the local test evidence.
 
-I noticed PG-1 is still unresolved. The current PGP extractor supports only synthetic header formats, and all four real production key fixtures fail closed.
+Proceed with Phase 6 L0 READ-ONLY GitLab pre-flight.
 
-I am NOT authorizing live GitLab integration yet.
+Strict requirements:
 
-First, resolve PG-1.
+1. Perform repository and branch identification only.
+2. Verify the designated test repository and migration/e2e branch.
+3. Check whether the target repository already contains migration outputs.
+4. Verify access using the approved credential channel.
+5. Source repository access must remain GET-only.
+6. Do not create branches.
+7. Do not commit or push.
+8. Do not create merge requests.
+9. Do not trigger pipelines.
+10. Do not deploy anything.
+11. Do not access production repositories or environments.
 
-Requirements:
+Security:
 
-1. Inspect verification/pgp_verify.py and tools/probe_pgp_real_formats.py.
-2. Implement a standards-compliant OpenPGP public-key packet parser using the applicable RFC 4880 and successor specifications.
-3. Correct packet-length parsing, including supported one-octet and two-octet encodings.
-4. Handle public-key packet extraction correctly.
-5. Test against all four approved local real-key fixtures.
-6. Compare extracted fingerprints against independently trusted 40-hex reference fingerprints.
-7. Add malformed, truncated, unsupported and tampered-key tests.
-8. Preserve fail-closed verification.
-9. Never change trusted fingerprints to match parser output.
-10. Keep the self-test key separate from production verification.
-11. Preserve all previous tests and OneConnector zero-diff regression.
+* Never print or persist PATs.
+* Never expose credentials in logs.
+* Fail closed if authentication or repository identification is ambiguous.
 
-Acceptance criteria:
+Report:
 
-* All four real-key fixtures parse correctly.
-* Fingerprints match independently trusted references.
-* Invalid and untrusted keys are rejected.
-* No false READY status.
-* All regression tests pass.
+* Repository identification
+* Branch verification
+* Existing target state
+* Authentication result
+* Permission findings
+* Any blockers
+* Recommended next phase
 
-Keep everything local.
+Keep the expired 2730355C key and missing F9A8 reference documented as separate operational dependencies.
 
-Do not make live GitLab calls.
-Do not commit or push.
-Do not trigger pipelines.
-Do not deploy.
-Do not access production.
-
-Update SECURITY_REVIEW.md and PHASE6_TEST_PLAN.md.
-
-Stop and wait for my review after completing the fix.
+After L0, STOP and wait for my approval. Do not automatically proceed to L1 or any write operation.
