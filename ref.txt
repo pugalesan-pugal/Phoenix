@@ -1,26 +1,20 @@
-The L0 pre-flight report has been reviewed.
+L0 remediation preparation reviewed.
 
-Proceed with remediation preparation only. Do not execute any GitLab write operations.
+The 221 passed / 1 skipped test result is accepted as local test evidence.
 
-1. Keep the existing security guards and production repository deny-list unchanged.
-2. Update the authentication configuration to support a fresh, approved, least-privilege read-only GitLab credential for L0.
-3. Never expose, log, hardcode or persist the token in project files.
-4. Document the exact credential refresh procedure.
-5. Investigate the corporate proxy TLS issue and prepare configuration for the approved corporate MITM CA certificate. Do not disable TLS verification as a permanent workaround.
-6. Add explicit validation for expired tokens, insufficient scopes, invalid certificates and unreachable GitLab.
-7. Require an explicitly designated E2E test repository and namespace. Do not automatically select an arbitrary accessible project.
-8. Keep repository 136986 and all production repositories excluded.
-9. Preserve all existing tests, especially the OneConnector golden regression.
-10. Add tests for the authentication and TLS failure scenarios.
+Next, prepare for the real L0 read-only validation.
 
-After preparation, provide:
+Requirements:
 
-* Files changed
-* Security improvements
-* Tests executed
-* Credential configuration instructions
-* Remaining manual prerequisites
+1. Show me the exact steps to create and securely store the dedicated read-only GitLab credential.
+2. Confirm the required GitLab URL and dedicated E2E repository designation.
+3. Verify corporate CA trust configuration without disabling TLS verification.
+4. Confirm the production deny-list remains unchanged.
+5. Verify that the L0 execution performs GET requests only.
+6. Do not expose credentials in terminal output, logs or reports.
+7. Do not select production repositories or OneConnector.
+8. Do not perform commits, pushes, merge requests, pipelines or deployments.
 
-STOP and wait for my approval before rerunning L0.
+Before executing L0, show me the final execution plan and wait for my explicit approval.
 
-No commits, pushes, branches, merge requests, pipelines or deployments.
+Do not start Phase 7.
