@@ -1,37 +1,26 @@
-PG-1 is reviewed and accepted based on the local test evidence.
+The L0 pre-flight report has been reviewed.
 
-Proceed with Phase 6 L0 READ-ONLY GitLab pre-flight.
+Proceed with remediation preparation only. Do not execute any GitLab write operations.
 
-Strict requirements:
+1. Keep the existing security guards and production repository deny-list unchanged.
+2. Update the authentication configuration to support a fresh, approved, least-privilege read-only GitLab credential for L0.
+3. Never expose, log, hardcode or persist the token in project files.
+4. Document the exact credential refresh procedure.
+5. Investigate the corporate proxy TLS issue and prepare configuration for the approved corporate MITM CA certificate. Do not disable TLS verification as a permanent workaround.
+6. Add explicit validation for expired tokens, insufficient scopes, invalid certificates and unreachable GitLab.
+7. Require an explicitly designated E2E test repository and namespace. Do not automatically select an arbitrary accessible project.
+8. Keep repository 136986 and all production repositories excluded.
+9. Preserve all existing tests, especially the OneConnector golden regression.
+10. Add tests for the authentication and TLS failure scenarios.
 
-1. Perform repository and branch identification only.
-2. Verify the designated test repository and migration/e2e branch.
-3. Check whether the target repository already contains migration outputs.
-4. Verify access using the approved credential channel.
-5. Source repository access must remain GET-only.
-6. Do not create branches.
-7. Do not commit or push.
-8. Do not create merge requests.
-9. Do not trigger pipelines.
-10. Do not deploy anything.
-11. Do not access production repositories or environments.
+After preparation, provide:
 
-Security:
+* Files changed
+* Security improvements
+* Tests executed
+* Credential configuration instructions
+* Remaining manual prerequisites
 
-* Never print or persist PATs.
-* Never expose credentials in logs.
-* Fail closed if authentication or repository identification is ambiguous.
+STOP and wait for my approval before rerunning L0.
 
-Report:
-
-* Repository identification
-* Branch verification
-* Existing target state
-* Authentication result
-* Permission findings
-* Any blockers
-* Recommended next phase
-
-Keep the expired 2730355C key and missing F9A8 reference documented as separate operational dependencies.
-
-After L0, STOP and wait for my approval. Do not automatically proceed to L1 or any write operation.
+No commits, pushes, branches, merge requests, pipelines or deployments.
